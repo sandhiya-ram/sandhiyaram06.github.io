@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sandhiya R — VLSI & Embedded Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #080c10;
+      --surface:   #0d1117;
+      --card:      #111820;
+      --border:    #1e2d3d;
+      --accent:    #00d4ff;
+      --accent2:   #7b61ff;
+      --gold:      #f0c040;
+      --text:      #cdd9e5;
+      --muted:     #6a7f94;
+      --mono:      'Share Tech Mono', monospace;
+      --sans:      'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* GRID BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 3rem;
+      background: rgba(8,12,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 6rem;
+    }
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.4s forwards;
+    }
+    .hero-name span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-role {
+      font-family: var(--mono);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--muted);
+      margin-top: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.6s forwards;
+    }
+    .hero-desc {
+      max-width: 580px;
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.75;
+      margin-top: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.8s forwards;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.4rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 1s forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: #33ddff; transform: translateY(-2px); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTION HEADING */
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.25em;
+      margin-bottom: 0.5rem;
+    }
+    .sec-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+    .sec-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px; left: 0;
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 2rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .skill-group:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      background: rgba(0,212,255,0.07);
+      color: var(--accent);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .tag.purple {
+      background: rgba(123,97,255,0.1);
+      color: var(--accent2);
+      border-color: rgba(123,97,255,0.25);
+    }
+    .tag.gold {
+      background: rgba(240,192,64,0.08);
+      color: var(--gold);
+      border-color: rgba(240,192,64,0.2);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-year {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+    }
+    .project-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* EXPERIENCE */
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .exp-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .exp-role { font-size: 1.1rem; font-weight: 700; color: #fff; }
+    .exp-company { color: var(--accent); font-family: var(--mono); font-size: 0.85rem; }
+    .exp-date { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* CERTIFICATIONS */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .cert-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .cert-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .cert-name { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
+    .cert-issuer { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .cert-grade {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(240,192,64,0.1);
+      color: var(--gold);
+      border: 1px solid rgba(240,192,64,0.25);
+      border-radius: 3px;
+    }
+
+    /* CONTACT */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .contact-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    .contact-link-icon { font-size: 1.2rem; }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SR_PORTFOLIO</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-tag">// ELECTRONICS & VLSI ENGINEER</p>
+  <h1 class="hero-name">Sandhiya<br/><span>R.</span></h1>
+  <p class="hero-role">B.E Electronics (VLSI Design & Technology) &nbsp;·&nbsp; Rajalakshmi Institute of Technology</p>
+  <p class="hero-desc">
+    Aspiring hardware engineer with hands-on experience in embedded systems, FPGA design, and IoT development.
+    Passionate about building efficient, secure, and high-performance hardware solutions.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#projects">View Projects</a>
+    <a class="btn btn-ghost" href="#contact">Get In Touch</a>
+    <a class="btn btn-ghost" href="Sandhiya_R_Resume_ATS_v3.docx" download>↓ Resume</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="sec-label reveal">// 01. ABOUT</p>
+  <h2 class="sec-title reveal">About Me</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm an Electronics Engineering undergraduate specialising in VLSI Design and Technology at Rajalakshmi Institute of Technology, Chennai (CGPA: 7.46).</p>
+      <p>My core interest lies in hardware-software co-design — from programming microcontrollers in C/C++ to designing FPGA-based systems using Verilog and implementing secure finite state machines.</p>
+      <p>I completed a Quality Engineering internship at TDCONNEX Pvt Ltd, where I worked on magnetic latching relay systems and industrial quality standards — giving me real-world manufacturing exposure alongside my academic projects.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7.46</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">A</div>
+        <div class="stat-label">HDCA Grade</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="sec-label reveal">// 02. SKILLS</p>
+  <h2 class="sec-title reveal">Technical Skills</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">HARDWARE & DESIGN</div>
+      <div class="skill-tags">
+        <span class="tag">Embedded Systems</span>
+        <span class="tag">VLSI Design</span>
+        <span class="tag">FPGA</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Circuit Design</span>
+        <span class="tag">FSM</span>
+        <span class="tag">RTL</span>
+        <span class="tag">SoC Signoff</span>
+        <span class="tag">Sensor Integration</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">PROGRAMMING</div>
+      <div class="skill-tags">
+        <span class="tag purple">Verilog</span>
+        <span class="tag purple">VHDL</span>
+        <span class="tag purple">C</span>
+        <span class="tag purple">C++</span>
+        <span class="tag purple">Python</span>
+        <span class="tag purple">MySQL</span>
+        <span class="tag purple">HTML</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">TOOLS & SOFTWARE</div>
+      <div class="skill-tags">
+        <span class="tag gold">Xilinx Vivado</span>
+        <span class="tag gold">Keil</span>
+        <span class="tag gold">Quartus</span>
+        <span class="tag gold">Scilab</span>
+        <span class="tag gold">Arduino IDE</span>
+        <span class="tag gold">KiCad</span>
+        <span class="tag gold">Excel</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">SOFT SKILLS</div>
+      <div class="skill-tags">
+        <span class="tag">Analytical Thinking</span>
+        <span class="tag">Attention to Detail</span>
+        <span class="tag">Team Collaboration</span>
+        <span class="tag">Adaptability</span>
+        <span class="tag">Time Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="sec-label reveal">// 03. PROJECTS</p>
+  <h2 class="sec-title reveal">Projects</h2>
+  <div class="projects-grid reveal">
+
+    <div class="project-card">
+      <div class="project-year">2026</div>
+      <div class="project-name">ATM PIN Simulator</div>
+      <div class="project-desc">
+        FPGA-based ATM PIN authentication system using Verilog and Finite State Machine (FSM) architecture.
+        Features secure keypad input, multi-attempt tracking, and automatic system lock on repeated failures.
+        Achieves real-time hardware-level performance with hardware-based security.
+      </div>
+      <div class="project-stack">
+        <span class="tag">FPGA</span>
+        <span class="tag">Verilog</span>
+        <span class="tag">VHDL</span>
+        <span class="tag">FSM</span>
+        <span class="tag">Xilinx Vivado</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-year">2025</div>
+      <div class="project-name">ECOLITE — Smart Street Light</div>
+      <div class="project-desc">
+        Sensor-based adaptive lighting system that automates street light control based on ambient conditions,
+        reducing power consumption significantly. Implements real-time environmental sensor integration
+        and automation logic using microcontroller programming.
+      </div>
+      <div class="project-stack">
+        <span class="tag purple">Embedded C/C++</span>
+        <span class="tag purple">Microcontroller</span>
+        <span class="tag purple">Sensor Integration</span>
+        <span class="tag purple">Automation Logic</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-year">2025</div>
+      <div class="project-name">Smart Fan & Temperature Controller</div>
+      <div class="project-desc">
+        Arduino-based temperature monitoring and control system with automated relay-controlled fan speed
+        adjustment. Displays real-time temperature data on an LCD screen with reliable sensor interfacing
+        and relay switching circuit design.
+      </div>
+      <div class="project-stack">
+        <span class="tag gold">Arduino</span>
+        <span class="tag gold">Relay Module</span>
+        <span class="tag gold">LCD Interface</span>
+        <span class="tag gold">Embedded Systems</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="sec-label reveal">// 04. EXPERIENCE</p>
+  <h2 class="sec-title reveal">Experience</h2>
+  <div class="reveal">
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Quality Engineering Intern</div>
+          <div class="exp-company">TDCONNEX (Chennai) Pvt Ltd — Quality Department</div>
+        </div>
+        <div class="exp-date">Mar 2026 – Apr 2026</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Inspected and tested magnetic latching relay systems against industrial quality benchmarks</li>
+        <li>Conducted defect identification, root cause analysis, and validation on electronic components</li>
+        <li>Supported QA workflows including testing, inspection reports, and defect logging across production batches</li>
+        <li>Gained practical exposure to industrial quality standards (IPC/ISO) in a manufacturing environment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="sec-label reveal">// 05.
